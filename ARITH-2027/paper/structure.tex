@@ -1,0 +1,24 @@
+\subsection{The channel scales are necessary}
+\begin{proposition}\label{prop:structure}
+For any family in~\eqref{eq:family} with uniform error $O(T)$ under the assumptions of Theorem~\ref{thm:lower}, we have
+\[
+ a_1=A^2+O(r),\qquad |a_2|=\Theta(r).
+\]
+Uniformly on $X$, $P_x=x/A+O(u)$ and $Q_x/a_2=x/A+O(r)$, and likewise on the right.
+\end{proposition}
+\begin{IEEEproof}
+Put $d=c r$, $c\ge1$ fixed and large enough that the errors are at most $17ud/16$. For sufficiently small $u$, $d\le1/45$. Repeat the proof of Theorem~\ref{thm:lower} with mesh parameter $ud$ in place of $T$, retaining spacing $u$. Through the first change only $ud\le u/45$ was needed. With $B=|a_2|$ and $a_1 R^2=17.01Bud$, we get $R\ge3.875u$. In particular
+\[
+ Bd\ge0.8a_1u,\qquad B\ge20R.
+\]
+Thus $|Q_i|\ge0.95B-R\ge0.9B$. Counting on the thinner side with this spacing gives
+\[
+ \frac{0.089}{1.1ud}<\frac{0.058}u
+ \left(1+\frac{1.053R}{0.9uB}\right).
+\]
+It follows that $uB\le Rd$ and $a_1 Bu\le17.01d^3$. As $a_1\ge1.99$, these inequalities give $B=\Theta(r)$.
+
+On \emph{each} side some wedge exceeds $3.8u$ in magnitude by the same first-change argument. Pairing it in~\eqref{eq:det} with any wedge on the opposite side gives $a_1|H|\le4.5Bd$ on both sides. Use the wedge with the anchor and $|L_x-sx/A|\le3ud$ to get $|P_x-x/A|\le 2Bd/a_1+ud$ and $|Q_x/a_2-x/A|\le2d$. These quantitative estimates are also formalized in Lean.
+\end{IEEEproof}
+
+In an unweighted symmetric encoder the smaller coordinate at $A$ must have magnitude $\Theta(u^{1/4})$. This does not specify an optimal constant.

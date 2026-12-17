@@ -1,0 +1,11 @@
+(set-logic QF_NRA)
+(declare-fun l () Real)
+(declare-fun a () Real)
+(declare-fun r () Real)
+(assert (>= l 4.0))
+(assert (= (* l (- 1.0 a)) 1.0))
+(assert (>= r (- a (- 1.0 a))))
+(assert (<= r (+ a (- 1.0 a))))
+(assert (not (and (>= (* 2.0 r) 1.0) (<= r 1.0))))
+
+(check-sat)

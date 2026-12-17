@@ -1,0 +1,42 @@
+\subsection{Stability of the obstruction under final rounding}
+The preceding parity argument breaks if equality is tested only after rounding. For example, the two codes of 1 in \rname{} are $127/128$ and $511/4096$. Their squared norm is $1+2^{-24}$, which rounds to 1 in binary32. A stronger obstruction survives if we test a grid of inputs.
+
+\begin{theorem}\label{thm:rounded}
+Keep the full-interval fill condition and $1\in X$. Assume $X$ contains all channel numbers in $I=[5/4,7/4]$. Let $F$ be a common encoder with unit weights and $v=F(1)$. For fixed $C\ge0$, impose
+\begin{equation}
+ |v^TF(x)-x|,\ \big|\|F(x)\|^2-x^2\big|\le C u^2 \label{eq:anchors}
+\end{equation}
+for $x=1$ and for channel numbers in $I$. Then the minimax error on $X^2$ is $\Theta(u)$.
+\end{theorem}
+\begin{IEEEproof}
+Rounding once into the first coordinate gives the upper bound. For the lower bound fix a power of two $L\ge128\max(1,\sqrt C)$, and set
+\[
+  s=Lu/128,\qquad t=u/L,\qquad e=u/(16L^4).
+\]
+Take $L^8\sqrt u\le1/1024$ and $|y-(1+8e)|\le e$, possible by the fill assumption. Write $F=(P,Q)$ and arrange $v=(a,b)$ with $a\ge b\ge0$, so $1/2\le a\le2$. The identity
+\[
+ \|F(x)-xv\|^2=\|F(x)\|^2-2xv^TF(x)+x^2\|v\|^2
+\]
+bounds each coordinate difference by $3s$ on the grid in $I$. Suppose the two errors at $y$ are less than $e$. Then $\Delta=F(y)-v$ satisfies $|\Delta_j|\le4\sqrt u$ and $4e\le v^T\Delta\le16e$ by expansion, since $s^2\le e$.
+
+If $b<1/L$, then $|1-a|<1/32$. By projection on the grid,
+$a|P(x)-ax|\le3s^2+3s/L\le u/32$.
+Each $P(x)$ is a multiple of $u$ above $1/2$. Thus consecutive increments, within $u/8$ of $2au$, must equal $2u$. Summing over $I$ gives $|1-a|\le u/4$, so $a=1$ and $b\le s$. Then $|b\Delta_2|\le4s\sqrt u\le e$. This forces $0<\Delta_1<u$, impossible at 1.
+
+Otherwise all coordinates at the anchors and $y$ exceed $1/(2L)$ and are multiples of $t$. Each grid step
+$D_x=(F(x+2u)-F(x))/t$
+is integral with coordinates bounded by $L^2$ and $|v^TD_x-2L|\le 2s^2/t$. If two steps differ, take their difference $D$. If all coincide, rotate their common value by a right angle to get $D$. Indeed, summing over $I$ gives $\|D_x-2Lv\|_\infty\le24Ls$ in this case. Either way $D\ne0$, $|D_j|\le2L^2$ and $|v^TD|\le4L^3u$.
+
+Now $J=D_1\Delta_2-D_2\Delta_1$ is a multiple of $t$ and
+\[
+ |aJ|=|(v^TD)\Delta_2-D_2(v^T\Delta)|
+ \le16L^3u\sqrt u+32L^2e<t/2.
+\]
+Hence $J=0$. Take $j$ with $|D_j|\ge1$. Then
+$|D_jv^T\Delta|=|\Delta_jv^TD|\le16L^3u\sqrt u\le e$,
+a contradiction. This finite implication is verified in Lean.
+\end{IEEEproof}
+
+Correct rounding of the indicated products after a single final rounding with unit roundoff $h=O(u^2)$ implies~\eqref{eq:anchors}, since the exact and decoded values lie in the same output cell. A uniform $O(u^2)$ output perturbation preserves both minimax orders. This reasoning requires an arithmetic assumption on the decoder.
+
+For binary16 codes and one final binary32 rounding, a Lean proof gives a finite version. Assume $z=1+u$ is an input. Impose exact outputs only at $(1,1)$, $(1,9/8)$, and $(9/8,9/8)$. Scaling each word by $2^{24}$, count distinct pairs after sorting absolute values $a\ge b$ with squared norm in $[1-2^{-25},1+2^{-24}]$. Of 3075 possibilities only two have $a<1$, namely $(127/128,511/4096)$ and $(511/512,2047/32768)$. For $y=9/8$, the latter two require $\|F(y)-yv\|\le(1+y)2^{-12}$. The only candidate first coordinates are $1143/1024$ and $575/512$, respectively. Projection then puts $8192F_2(y)$ strictly between 1149 and 1150 or $16384F_2(y)$ strictly between 1087 and 1088, respectively. Both contradict channel spacing. Thus $a=1$, $b\le u/2$. If the rounded worst-case error is below $u$, the same squared-distance formula at $z$ bounds $\|F(z)-zv\|^2$ by $(1+2z)(u+h)+z^2h<1/625$, with $h=2^{-24}$. Hence $|F_2(z)|<0.041$, and the rounded projection error exceeds $u-0.041u/2-h>0.97u$.

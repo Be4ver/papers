@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-17",
+  "time_zone": "Asia/Shanghai",
+  "methods": "Additional public web queries in batches. Index of links recovered from title lines, no claim of exhaustive coverage. Search hits are leads only. Consult ledger.json for the reviewed passages. No credentials to subscription-only indices were used.",
+  "batches": [
+    {
+      "name": "prod",
+      "queries": [
+        "\"two products\" \"matrix multiplication\" floating point splitting Tensor cores feedback correction quantization 2xFP16 GEMM accuracy",
+        "\"two\" \"products\" precisions deterministically quantizing matrix multiplication inner product minimax lower bound floating point quantizer dot product factored rank one",
+        "matrix multiplication \"two FP16\" products rounding accuracy emulating FP32 split compensated GEMM pair of FP16 products 2026",
+        "\"weighted\" \"two\" product higher precision emulation GEMM floating point two calls compensated multiplication 2026"
+      ],
+      "links": [
+        "https://arxiv.org/abs/2507.23387",
+        "https://aneforge.readthedocs.io/en/stable/developer/numerics/",
+        "https://www.osti.gov/servlets/purl/2348994#page=8",
+        "https://www.arith2025.org/proceedings/215900a073.pdf#page=2",
+        "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/",
+        "https://icl.utk.edu/files/publications/2020/icl-utk-1330-2020.pdf#page=8",
+        "https://zejia-lin.github.io/shared/papers/mixpert_lctes24.pdf#page=3",
+        "https://arxiv.org/abs/2612.21447",
+        "https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/8/24616/files/2024/01/RevisedBookForStudentsJan24.pdf#page=110",
+        "https://www.researchgate.net/publication/404003977_The_Mathematics_of_TurboQuant_Near-Optimal_Vector_Quantization_for_LLM_Compression_and_Approximate_Nearest_Neighbor_Search",
+        "https://github.com/pytorch/docs/blob/site/stable/notes/cuda.md",
+        "https://arxiv.org/abs/2609.05641",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7959640/",
+        "https://www.emergentmind.com/topics/fp16-arithmetic-with-fp32-accumulation",
+        "https://people.lids.mit.edu/yp/homepage/data/2025_matmul_isit.pdf#page=1",
+        "https://www.researchgate.net/publication/394174807_SGEMM-cube_Emulating_FP32_GEMM_on_Ascend_NPUs_using_FP16_Cube_Units_with_Precision_Recovery",
+        "https://www.researchgate.net/publication/361188687_Mixed_precision_algorithms_in_numerical_linear_algebra",
+        "https://arxiv-troller.com/?q=paper%3A+2610.28627",
+        "https://github.com/xbill9/gemma4-dev/blob/main/QUANTIZATION.md",
+        "https://github.com/marfrit/arcint/blob/main/docs/concepts.md",
+        "https://journals.sagepub.com/doi/10.1177/10943420221090256",
+        "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication",
+        "https://www.reddit.com/r/CUDA/comments/1vemwp0/outperforming_cublas_and_flashattention_with/",
+        "https://en.wikipedia.org/wiki/Mixed-precision_arithmetic",
+        "https://www.tomshardware.com/pc-components/gpus/nvidia-rtx-20-30-and-40-series-gpus-hacked-to-remove-a-half-speed-ai-throttle-firmware-exploit-doubles-rtx-4090s-peak-tensor-rate-lifts-rtx-3090-ti-matrix-math-up-to-80-percent",
+        "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm",
+        "https://en.wikipedia.org/wiki/Unum_%28number_format%29",
+        "https://en.wikipedia.org/wiki/Communication_complexity",
+        "https://www.tomshardware.com/pc-components/gpus/nvidia-details-rubin-architectural-optimizations-for-inference-improvements-target-better-performance-and-efficiency-from-the-gpu-to-the-rack",
+        "https://www.techradar.com/pro/huawei-ascend-950-vs-nvidia-h200-vs-amd-mi300-instinct-how-do-they-compare",
+        "https://www.tomshardware.com/pc-components/gpus/amd-takes-the-wraps-off-its-instinct-mi455x-ai-accelerator-cdna-5-and-helios-rack-scale-architecture-combine-to-take-the-fight-to-nvidia-in-the-data-center"
+      ]
+    },
+    {
+      "name": "lower",
+      "queries": [
+        "Ordentlich Polyanskiy 'Optimal quantization for matrix multiplication' 2025 ISIT DOI",
+        "2026 Fasi Higham Mary matrix multiplication approximation two products precision deterministic lower bounds accurate tensor cores emulation GEMM floating-point splitting cross terms",
+        "site:arxiv.org \"two\" \"FP16\" FP32 emulation arithmetic precision splitting two GEMMs double word 2026",
+        "site:arxiv.org mixed precision emulation two products inner products no cross terms floating quantization deterministic scalar encodings u^{3/2} matrix multiplication"
+      ],
+      "links": [
+        "https://cris.huji.ac.il/en/publications/optimal-quantization-for-matrix-multiplication/",
+        "https://www.orordentlich.net/publications",
+        "https://www.researchgate.net/publication/396723731_Optimal_Quantization_for_Matrix_Multiplication",
+        "https://arxiv.org/abs/2410.13780",
+        "https://zh.mindat.org/reference.php?id=19648953",
+        "https://2025.ieee-isit.org/media/document/isit-2025final-programpdf#page=48",
+        "https://dblp.org/pid/44/8911.html",
+        "https://lacuna.tiptreesystems.com/work/optimal-quantization-for-matrix-multiplication",
+        "https://cris.huji.ac.il/en/persons/or-ordentlich/",
+        "https://dblp1.uni-trier.de/pid/44/8911.html",
+        "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602236909064022",
+        "https://ee.tau.ac.il/seminar24032025",
+        "https://dblp.org/pid/74/8860.html",
+        "https://dblp1.uni-trier.de/pid/74/8860.html",
+        "https://arxiv.org/abs/2506.11277",
+        "https://arxiv.org/abs/2507.23387",
+        "https://people.lids.mit.edu/yp/homepage/data/2025_matmul_isit.pdf#page=6",
+        "https://perso.lip6.fr/Theo.Mary/doc/multiword.pdf#page=4",
+        "https://tmary.perso.lip6.fr/doc/OxfordGreen2025.pdf#page=19",
+        "https://borowiecki.dev/pdf/2611.19008#page=26",
+        "https://www.netlib.org/utk/people/JackDongarra/PAPERS/mm-integer-arxiv-2025.pdf#page=10",
+        "https://arxiv.org/abs/2609.24519",
+        "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication",
+        "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm",
+        "https://en.wikipedia.org/wiki/Computational_complexity_of_mathematical_operations",
+        "https://en.wikipedia.org/wiki/Floating-point_arithmetic"
+      ]
+    },
+    {
+      "name": "frames",
+      "queries": [
+        "\"inner products\" quantization noise shaping frame coefficients accuracy multiplication dot product two independent encoding tight frames error projection Boufounos",
+        "\"quantized\" \"inner products\" floating point frame quantization bilinear quantized embeddings worst case product decoding two channel",
+        "\"floating-point\" \"two products\" rounding compensated inner product orthogonal quantization u^(3/2) dot product two-term lower bound precision"
+      ],
+      "links": [
+        "https://citeseerx.ist.psu.edu/document?doi=0bc37d1388aa9f97da5ce7764498e0f39bbbb7ef&repid=rep1&type=pdf#page=3",
+        "https://boufounos.com/Publications/Boufounos_DScThesis06.pdf#page=42",
+        "https://boufounos.com/Publications/Boufounos_DScThesis06.pdf#page=54",
+        "https://dsp-group.mit.edu/wp-content/uploads/2024/11/Boufounos_Causal-Comp_2008.pdf#page=1",
+        "https://boufounos.com/Publications/Boufounos_DScThesis06.pdf#page=50",
+        "https://boufounos.com/Publications/BRM_IMAIAI17.pdf#page=1",
+        "https://arxiv.org/abs/1512.07636",
+        "https://www.researchgate.net/publication/50425460_The_Performance_of_PCM_Quantization_Under_Tight_Frame_Representations",
+        "https://www.sciencedirect.com/topics/computer-science/frame-coefficient",
+        "https://scispace.com/papers/quantization-of-sparse-representations-wkof4sp7e3",
+        "https://ru.djvu.online/file/mF89ZC7ec66ER",
+        "https://www.academia.edu/106113121/Floating_point_arithmetic",
+        "https://www.researchgate.net/publication/410490509_Bigger_Is_Not_Always_Better_Controlled_Evaluation_of_Embedding_Compression_for_Cybersecurity_Question_Answering",
+        "https://www.scribd.com/document/760203842/Floatingpoint-Arithmetic",
+        "https://www.patentsencyclopedia.com/app/20140037224",
+        "https://www.academia.edu/19011777/SAMPTA09_International_Conference_on_SAMPling_Theory_and_Applications",
+        "https://stillwater-sc.github.io/mtl5/architecture/error-free-transformations/",
+        "https://www.academia.edu/7840531/Quantized_Frame_Expansions_with_Erasures",
+        "https://www.researchgate.net/publication/2740768_Beyond_Traditional_Transform_Coding",
+        "https://arxiv.org/abs/2210.05470",
+        "https://arxiv.org/abs/math/0510360",
+        "https://arxiv.org/abs/1906.10465"
+      ]
+    },
+    {
+      "name": "split",
+      "queries": [
+        "\"two matrix multiplications\" tensor core \"two\" FP16 split high low two half GEMMs emulation FP32 lower bound Mandal 2026",
+        "\"two\" \"half-precision\" \"matrix products\" floating point splitting GEMMs omit low tensor core FP32 error analysis 2 products compensated scalar",
+        "\"two-product\" \"GEMM\" rank two precision encoding arithmetic floating point matrix multiplication feedback arithmetic 2025 2026",
+        "site:arith2026.org matrix multiplication mixed precision dot products half precision decomposition 2026"
+      ],
+      "links": [
+        "https://icl.utk.edu/projectsfiles/magma/pubs/77-mixed-precision-FFT.pdf#page=1",
+        "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html?trk=article-ssr-frontend-pulse_little-text-block",
+        "https://escholarship.org/content/qt86d0f2cj/qt86d0f2cj.pdf#page=30",
+        "https://openreview.net/pdf?id=innqECyZPK#page=8",
+        "https://borowiecki.dev/pdf/2612.11567#page=33",
+        "https://cz5waila03cyo0tux1owpyofgoryroob.itic-sci.com/35/03/DF/3503DFADCF71A9A495AEF1DC615A1239.pdf#page=15",
+        "https://docs.nvidia.com/cuda/cublas/?linkId=100000394194093",
+        "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html",
+        "https://rt.http3.lol/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvaHRtbC8yNjA5LjExMzU2djE",
+        "https://research.elamur.ai/free/en/papers/cui-2024-acceleration-tensor-product-operations-tensor/",
+        "https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2022.826269/full",
+        "https://cdrdv2-public.intel.com/855942/onemkl_developer-reference-c_2025.2-766684-855942.pdf#page=359",
+        "https://link.springer.com/article/10.1007/s11227-026-08264-4",
+        "https://pith.science/paper/2609.19758",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7735315/",
+        "https://mlsysbook.ai/vol1/contents/vol1/backmatter/appendix_algorithm.html",
+        "https://www.researchgate.net/publication/386334510_Deterministic_and_Probabilistic_Rounding_Error_Analysis_for_Mixed-Precision_Arithmetic_on_Modern_Computing_Units",
+        "https://www.researchgate.net/publication/400414390_Error_Analysis_of_Matrix_Multiplication_Emulation_Using_Ozaki-II_Scheme"
+      ]
+    },
+    {
+      "name": "cn",
+      "queries": [
+        "半精度 矩阵乘 用两次 FP16 GEMM 逼近 FP32 舍入误差 抵消 残差 补偿 矩阵乘 论文",
+        "矩阵乘法 两个低精度乘法 高精度 浮点 拆分 双分量 加权 张量核 残差 修正 专利 华为"
+      ],
+      "links": [
+        "https://jf2.hep.com.cn/5c56cae26b1c4c3f828b3427a9d53ebb.pdf?response-content-disposition=attachment%3B+filename%3D%E5%9F%BA%E4%BA%8E%E5%8D%8A%E7%B2%BE%E5%BA%A6%E6%B5%AE%E7%82%B9%E6%95%B0%E7%9A%84%E5%B9%B6%E8%A1%8C%E8%AE%A1%E7%AE%97%E4%BC%98%E5%8C%96%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%AE%9E%E8%AF%81%E5%88%86%E6%9E%90.pdf#page=7",
+        "https://patents.google.com/patent/CN119166965A/zh",
+        "https://nhigham.com/wp-content/uploads/2023/02/fhlm23.pdf#page=1",
+        "https://zejia-lin.github.io/shared/papers/mixpert_lctes24.pdf#page=3",
+        "https://mmikaitis.github.io/assets/pdf/Presentation-SIAM-PP22.pdf#page=9",
+        "https://patents.google.com/patent/WO2025175868A1/en",
+        "https://www.netlib.org/utk/people/JackDongarra/PAPERS/icl-utk-1330-2020.pdf#page=8",
+        "https://static.momo86.net/assets/files/5af1a2a82ec4bd72c32e0da4d38344e1.pdf?1795958747=#page=7",
+        "https://www.sciencedirect.com/science/article/pii/S0743731520303300",
+        "https://www.alphaxiv.org/zh/abs/2611.order-robust-gpu-reduction-tolerances",
+        "https://docs.pytorch.ac.cn/docs/2.13/notes/numerical_accuracy.html",
+        "https://pytorch.ac.cn/docs/2.7/notes/numerical_accuracy.html",
+        "https://patents.google.com/patent/WO2023078364A1/en",
+        "https://patents.google.com/patent/CN120929045A/zh",
+        "https://hub.baai.ac.cn/view/57063",
+        "https://www.researchgate.net/publication/394174807_SGEMM-cube_Emulating_FP32_GEMM_on_Ascend_NPUs_using_FP16_Cube_Units_with_Precision_Recovery",
+        "https://patents.google.com/patent/CN117370722A/zh",
+        "https://blog.gitcode.com/076487a868f609696416c7f3ecff87da.html",
+        "https://www.youtube.com/watch?v=vRmVVOjqQqQ",
+        "https://www.youtube.com/watch?v=WxLi3OgLRCU",
+        "https://arxiv.org/abs/1710.03740",
+        "https://arxiv.org/abs/1502.02551",
+        "https://zh.wikipedia.org/wiki/%E7%9F%A9%E9%98%B5"
+      ]
+    },
+    {
+      "name": "cann",
+      "queries": [
+        "\"MatmulEmuSplitWeight\" 精度 算子 site:openeuler.org OR site:hiascend.com OR site:gitcode.com OR site:github.com",
+        "\"matmul_emu_split_weight\" CANN ops-nn gitcode MatmulEmuSplitWeight aclnn",
+        "\"SplitWeight\" \"MatmulEmu\" 转换 bfloat16 scaled Ascend GEMM",
+        "site:gitcode.com/cann/ops-nn \"matmul_emu\" matmul_emu_split_weight"
+      ],
+      "links": [
+        "https://blog.gitcode.com/076487a868f609696416c7f3ecff87da.html",
+        "https://gitcode.com/oss-compass-cann-gray/ops-nn/tree/master/matmul",
+        "https://gitcode.com/2403_87872970/ops-nn/tree/master/matmul",
+        "https://gitcode.com/cann/ops-nn/pull/13019/diffs",
+        "https://www.hiascend.com/productbulletins/detail/830",
+        "https://blog.gitcode.com/c950bf90cda6adf4ab2386b212ebb4ca.html",
+        "https://gitcode.com/ling-DT/ops-nn261017/tree/master/matmul",
+        "https://gitcode.com/oss-compass-cann-gray/ops-nn/blob/master/classify_rule.yaml",
+        "https://gitcode.com/zhaozhoujun520/ops-nn_1022_example/tree/master/matmul",
+        "https://gitcode.com/miaojingjing/ops-nn/blob/master/classify_rule.yaml",
+        "https://gitcode.com/dengguojie/ops-nn/blob/master/docs/zh/torch_api_list.md",
+        "https://blog.gitcode.com/ac6faa9a3b9f2daf22dd659bb22e23f2.html"
+      ]
+    }
+  ],
+  "verified_cann_files": {
+    "base": "https://raw.gitcode.com/cann/ops-nn/raw/906bebbb46b0be523857bab52e9163b030329537/matmul/matmul_emu_split_weight/",
+    "sha256": {
+      "README.md": "bd67dc322eefa55473c7ce31575d48f8a88cfa6954f0cfb771b7dcc1ad2e0156",
+      "docs/aclnnMatmulEmuSplitWeight.md": "3c5f19dda995ebbacebf527155de65cbf32262585f675d22366e3fc49c0e65c8",
+      "op_host/matmul_emu_split_weight_def.cpp": "a13631baa40e99dc819bf1b8e79ed4349f902b03e59a3e343642d6b5e4c3fc65",
+      "examples/test_aclnn_matmul_emu_split_weight.cpp": "6dd223715a22558bfaa088709cce097009e088e2a9c91059ecc85c1893011e67"
+    }
+  },
+  "verified_catlass_file": {
+    "url": "https://raw.gitcode.com/cann/catlass/raw/c8948c340c4f30fb5964ccdd6e3a0bc7615fe202/docs/dev_guide.md",
+    "sha256": "ead33025e63ddbfbc3f95457d21b6de97ee541ac234297743524c4d5c78d13fe"
+  }
+}

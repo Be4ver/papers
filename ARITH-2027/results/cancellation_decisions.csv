@@ -1,0 +1,73 @@
+kind,m,n,k,criterion,limit,before,after,before_min,after_min,changed,new_min
+cancel,1024,1024,128,abs_rf,0.001,,,none,none,0,0
+cancel,1024,1024,128,abs_rf,0.0001,,,none,none,0,0
+cancel,1024,1024,128,abs_rf,1e-05,,,none,none,0,0
+cancel,1024,1024,128,abs_rf,1e-06,,,none,none,0,0
+cancel,1024,1024,128,abs_rf,1e-07,,,none,none,0,0
+cancel,1024,1024,128,fp_factor,2,fp_old fp fp_nd onlyB fp_vendor three scaled adaptive,fp_old fp fp_nd onlyB fp_vendor three scaled adaptive,fp_old,fp_old,0,0
+cancel,1024,1024,128,fp_factor,10,fp_old fp fp_nd onlyB fp_vendor three scaled adaptive,fp_old fp fp_nd onlyB fp_vendor three scaled adaptive,fp_old,fp_old,0,0
+cancel,1024,1024,128,frac_at_1e_4,0.01,,,none,none,0,0
+cancel,1024,1024,128,frac_at_1e_4,0,,,none,none,0,0
+cancel,1024,1024,512,abs_rf,0.001,,,none,none,0,0
+cancel,1024,1024,512,abs_rf,0.0001,,,none,none,0,0
+cancel,1024,1024,512,abs_rf,1e-05,,,none,none,0,0
+cancel,1024,1024,512,abs_rf,1e-06,,,none,none,0,0
+cancel,1024,1024,512,abs_rf,1e-07,,,none,none,0,0
+cancel,1024,1024,512,fp_factor,2,fp_old fp onlyB fp_nd fp_vendor three scaled adaptive,fp_old fp onlyB fp_nd fp_vendor three scaled adaptive,fp_old,fp_old,0,0
+cancel,1024,1024,512,fp_factor,10,fp_old fp onlyB fp_nd fp_vendor three scaled adaptive,fp_old fp onlyB fp_nd fp_vendor three scaled adaptive,fp_old,fp_old,0,0
+cancel,1024,1024,512,frac_at_1e_4,0.01,,,none,none,0,0
+cancel,1024,1024,512,frac_at_1e_4,0,,,none,none,0,0
+cancel,1024,1024,2048,abs_rf,0.001,,,none,none,0,0
+cancel,1024,1024,2048,abs_rf,0.0001,,,none,none,0,0
+cancel,1024,1024,2048,abs_rf,1e-05,,,none,none,0,0
+cancel,1024,1024,2048,abs_rf,1e-06,,,none,none,0,0
+cancel,1024,1024,2048,abs_rf,1e-07,,,none,none,0,0
+cancel,1024,1024,2048,fp_factor,2,onlyB fp_vendor fp_old fp fp_nd three scaled adaptive,onlyB fp_vendor fp_old fp fp_nd three scaled adaptive,onlyB,onlyB,0,0
+cancel,1024,1024,2048,fp_factor,10,onlyB L90 L86 rot fp_vendor fp_old fp fp_nd w64 three scaled rot_guard adaptive,onlyB L90 L86 rot fp_vendor fp_old fp fp_nd w64 three scaled rot_guard adaptive,onlyB,onlyB,0,0
+cancel,1024,1024,2048,frac_at_1e_4,0.01,,,none,none,0,0
+cancel,1024,1024,2048,frac_at_1e_4,0,,,none,none,0,0
+cancel,1024,1024,8192,abs_rf,0.001,,,none,none,0,0
+cancel,1024,1024,8192,abs_rf,0.0001,,,none,none,0,0
+cancel,1024,1024,8192,abs_rf,1e-05,,,none,none,0,0
+cancel,1024,1024,8192,abs_rf,1e-06,,,none,none,0,0
+cancel,1024,1024,8192,abs_rf,1e-07,,,none,none,0,0
+cancel,1024,1024,8192,fp_factor,2,onlyB fp_vendor fp_old fp fp_nd three scaled adaptive,onlyB fp_vendor fp_old fp fp_nd three scaled adaptive,onlyB,onlyB,0,0
+cancel,1024,1024,8192,fp_factor,10,onlyB rot L90 L86 fp_vendor w64 fp_old fp fp_nd rot_guard three scaled adaptive,onlyB rot L90 L86 fp_vendor w64 fp_old fp fp_nd rot_guard three scaled adaptive,onlyB,onlyB,0,0
+cancel,1024,1024,8192,frac_at_1e_4,0.01,,,none,none,0,0
+cancel,1024,1024,8192,frac_at_1e_4,0,,,none,none,0,0
+cancel2,1024,1024,128,abs_rf,0.001,fp_nd fp fp_old onlyB rot L90 L86 fp_vendor three w64 scaled rot_guard adaptive,fp_nd fp fp_old onlyB rot L90 L86 fp_vendor three w64 scaled rot_guard adaptive,fp_nd,fp_nd,0,0
+cancel2,1024,1024,128,abs_rf,0.0001,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd,fp_nd,0,0
+cancel2,1024,1024,128,abs_rf,1e-05,,,none,none,0,0
+cancel2,1024,1024,128,abs_rf,1e-06,,,none,none,0,0
+cancel2,1024,1024,128,abs_rf,1e-07,,,none,none,0,0
+cancel2,1024,1024,128,fp_factor,2,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd,fp_nd,0,0
+cancel2,1024,1024,128,fp_factor,10,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd fp fp_old fp_vendor three scaled adaptive,fp_nd,fp_nd,0,0
+cancel2,1024,1024,128,frac_at_1e_4,0.01,,,none,none,0,0
+cancel2,1024,1024,128,frac_at_1e_4,0,,,none,none,0,0
+cancel2,1024,1024,512,abs_rf,0.001,fp fp_old fp_nd onlyB L90 rot L86 three fp_vendor w64 scaled rot_guard adaptive,fp fp_old fp_nd onlyB L90 rot L86 three fp_vendor w64 scaled rot_guard adaptive,fp,fp,0,0
+cancel2,1024,1024,512,abs_rf,0.0001,fp fp_old fp_nd three fp_vendor scaled adaptive,fp fp_old fp_nd three fp_vendor scaled adaptive,fp,fp,0,0
+cancel2,1024,1024,512,abs_rf,1e-05,,,none,none,0,0
+cancel2,1024,1024,512,abs_rf,1e-06,,,none,none,0,0
+cancel2,1024,1024,512,abs_rf,1e-07,,,none,none,0,0
+cancel2,1024,1024,512,fp_factor,2,fp fp_old fp_nd three fp_vendor scaled adaptive,fp fp_old fp_nd three fp_vendor scaled adaptive,fp,fp,0,0
+cancel2,1024,1024,512,fp_factor,10,fp fp_old fp_nd onlyB three fp_vendor scaled adaptive,fp fp_old fp_nd onlyB three fp_vendor scaled adaptive,fp,fp,0,0
+cancel2,1024,1024,512,frac_at_1e_4,0.01,,,none,none,0,0
+cancel2,1024,1024,512,frac_at_1e_4,0,,,none,none,0,0
+cancel2,1024,1024,2048,abs_rf,0.001,onlyB rot L86 L90 fp_vendor fp fp_old fp_nd w64 three scaled rot_guard adaptive,onlyB rot L86 L90 fp_vendor fp fp_old fp_nd w64 three scaled rot_guard adaptive,onlyB,onlyB,0,0
+cancel2,1024,1024,2048,abs_rf,0.0001,fp_vendor fp fp_old fp_nd three scaled adaptive,fp_vendor fp fp_old fp_nd three scaled adaptive,fp_vendor,fp_vendor,0,0
+cancel2,1024,1024,2048,abs_rf,1e-05,,,none,none,0,0
+cancel2,1024,1024,2048,abs_rf,1e-06,,,none,none,0,0
+cancel2,1024,1024,2048,abs_rf,1e-07,,,none,none,0,0
+cancel2,1024,1024,2048,fp_factor,2,fp_vendor fp fp_old fp_nd three scaled adaptive,fp_vendor fp fp_old fp_nd three scaled adaptive,fp_vendor,fp_vendor,0,0
+cancel2,1024,1024,2048,fp_factor,10,onlyB fp_vendor fp fp_old fp_nd three scaled adaptive,onlyB fp_vendor fp fp_old fp_nd three scaled adaptive,onlyB,onlyB,0,0
+cancel2,1024,1024,2048,frac_at_1e_4,0.01,,,none,none,0,0
+cancel2,1024,1024,2048,frac_at_1e_4,0,,,none,none,0,0
+cancel2,1024,1024,8192,abs_rf,0.001,onlyB L86 rot L90 fp_vendor w64 fp fp_old fp_nd rot_guard three scaled adaptive,onlyB L86 rot L90 fp_vendor w64 fp fp_old fp_nd rot_guard three scaled adaptive,onlyB,onlyB,0,0
+cancel2,1024,1024,8192,abs_rf,0.0001,three scaled adaptive,three scaled adaptive,three,three,0,0
+cancel2,1024,1024,8192,abs_rf,1e-05,,,none,none,0,0
+cancel2,1024,1024,8192,abs_rf,1e-06,,,none,none,0,0
+cancel2,1024,1024,8192,abs_rf,1e-07,,,none,none,0,0
+cancel2,1024,1024,8192,fp_factor,2,onlyB fp_vendor fp fp_old fp_nd three scaled adaptive,onlyB fp_vendor fp fp_old fp_nd three scaled adaptive,onlyB,onlyB,0,0
+cancel2,1024,1024,8192,fp_factor,10,onlyB L86 rot L90 fp_vendor w64 fp fp_old fp_nd rot_guard three scaled adaptive,onlyB L86 rot L90 fp_vendor w64 fp fp_old fp_nd rot_guard three scaled adaptive,onlyB,onlyB,0,0
+cancel2,1024,1024,8192,frac_at_1e_4,0.01,,,none,none,0,0
+cancel2,1024,1024,8192,frac_at_1e_4,0,,,none,none,0,0

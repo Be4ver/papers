@@ -1,0 +1,77 @@
+\section{A minimax lower bound}
+Write $r=\sqrt{u}$ and $T=ur$. For $u\le2^{-11}$ let $\F_u$ be the signed channel grid with zero and unbounded exponents. Distinct words $v,v'$ satisfy $|v-v'|\ge u|v|$ by the spacing within each binade and at its boundaries. The inequality is invariant under scaling, including by negative numbers. It holds also for finite formats with subnormals.
+
+Let $X\subseteq[1,2]$ contain $A\in[1.999,2]$ and approximate each point of $[A-0.089,A]$ within $\rho=T/128$. In particular a set that dense on $[1,2]$ suffices. Consider
+\begin{equation}
+ K(x,y)=w f(x)h(y)+z g(x)j(y),\quad x,y\in X,\label{eq:family}
+\end{equation}
+with four arbitrary functions from $X$ to $\F_u$ and two fixed real weights. All may depend on $u$. Let $\mx_u(X)$ be the infimum over such schemes of the worst absolute error in exact arithmetic.
+
+\begin{theorem}\label{thm:lower}
+Under these assumptions,
+\[
+ (17/16)T\le\mx_u(X)\le12T.
+\]
+The corresponding minimax relative error lies between $(17/64)T$ and $3T$. Common maps and unit weights suffice for the upper bounds. The lower bounds only require the separation property.
+\end{theorem}
+\begin{IEEEproof}
+With $\lambda=\sqrt{2/u}$ we have $u\lambda\le1/32$. Hence~\eqref{eq:bound} gives $c\le3T$. Use $xy\le4$ for the absolute upper and relative lower bounds. Suppose all absolute errors are at most $E=17T/16$.
+
+\emph{All minors.} Put $a_1=wf(A)h(A)$, $a_2=zg(A)j(A)$, $s=a_1+a_2$. Order the channels by $|a_1|\ge|a_2|$. Then $3.995\le s\le4.001$ and $a_1\ge1.99$. Every two-by-two minor of $K$ has magnitude at most $16E+2E^2\le D=17.01T$, by perturbing a rank-one matrix with entries at most 4.
+
+Write $L_x=K(x,A)$, $P_x=wf(x)h(A)/a_1$, $Q_x=zg(x)j(A)$. Define $L',P',Q'$ analogously for the other side. The anchored wedge $H(x,v)=P_xL_v-P_vL_x$ obeys
+\begin{equation}
+ a_1 H(x,v)H'(y,l)=a_2\det K_{\{x,v\},\{y,l\}}. \label{eq:det}
+\end{equation}
+This follows by expansion and needs no division by $a_2$. Put $R=\sqrt{|a_2|D/a_1}\le0.014$. After exchanging operands if necessary,
+\[
+ |H(x,v)|\le R\qquad (x,v\in X).
+\]
+Otherwise a violating pair from each side contradicts~\eqref{eq:det}. Setting $v=A$ gives $|sP_x-L_x|=|a_2P_x-Q_x|\le R$.
+
+\emph{The first change.} Use targets $A-1.1Ti$ for $0\le i<N=\lfloor0.089/(1.1T)\rfloor+1$. Pick corresponding inputs $x_i$ within $\rho$, taking $x_0=A$. Subscript $i$ denotes evaluation at $x_i$. Then
+\begin{align*}
+ |L_i-A(A-1.1Ti)|&\le 1.08T,\\
+ 3.817\le L_i&\le s+3\cdot10^{-5}.
+\end{align*}
+Thus $0.95\le P_i\le1.004$ by the bound on $|sP_i-L_i|$. The $L_i$ strictly decrease since $1.1A>2.16$ and their steps are at most $4.36T$. Suppose $R<3.875u$. As long as $P_i=1$, we have $L_i\ge s-R\ge3.98$. The first change of $P$ would give
+\[
+ 3.98u\le |(1-P_{i+1})L_i|\le R+4.36T<3.98u,
+\]
+using $r<1/45$. Consequently $P_i=1$ throughout, contradicting the final target being at most 1.92. Thus $R\ge3.875u>0$.
+
+\emph{Second coordinate.} We claim $r|a_2|\ge0.87R$. For $a_1\ge3.84$, substitute $R\ge3.875u$ into $r|a_2|/R=a_1R/(17.01u)$. Otherwise $|a_2|\ge0.15$ and the square of this ratio is $a_1|a_2|/(17.01r)>0.87^2$. Thus $r|Q_i|\ge r(|a_2|P_i-R)>0.8R$.
+
+\emph{Counting.} The separated $P_i$ admit at most $1+0.054/(0.95u)\le0.058/u$ values. For fixed $P_i=P_j=p$, the minor bound gives $|Q_i-Q_j|\le R/p\le1.053R$. Distinct $Q_i$ are separated by at least $u|Q_i|\ge0.8rR$, allowing at most $1+1.053/(0.8r)\le1.34/r$ choices per group. Since $L_i=a_1P_i+Q_i$ are distinct,
+\[
+ 0.089/(1.1T)< N\le 0.058\cdot1.34/T,
+\]
+a contradiction.
+\end{IEEEproof}
+
+\begin{proposition}\label{prop:finite}
+For finite binary16 codes and binary32 inputs there is a pair in $[1,2-u]^2$ with absolute error greater than $48\cdot2^{-22}$. After one final binary32 rounding, some output is nonfinite or at least 48 adjacent floating-point steps from the correctly rounded product.
+\end{proposition}
+\begin{IEEEproof}
+Take $A=2-u$. The input fill distance is $2^{-24}\le T/128$, and $17T/16=34\sqrt{2}\,\delta>48\delta$ with $\delta=2^{-22}$. All multiples of $\delta$ in $[0,4]$ are representable. The correct product is more than $50\delta$ from either endpoint. Within 47 steps of its rounding we stay in $(0,4)$ with spacing at most $\delta$. A nearest value there requires the exact argument to lie in $[0,4]$. Allowing half a spacing at either end gives at most $48\delta$ total error, a contradiction.
+\end{IEEEproof}
+
+We formalized Theorem~\ref{thm:lower} and Proposition~\ref{prop:finite} in Lean 4, including the infima, finite formats and adjacent walks. This result presumes neither a rounding rule for the encoders nor a model of hardware reduction. On channel inputs alone $x\mapsto(x,0)$ is exact.
+
+\input{structure}
+\input{asymmetric}
+\input{rounded}
+\subsection{A fixed angle can lose the optimal order}
+\begin{proposition}\label{prop:fixed}
+For $a=127/128$ fixed, the worst-case error of~\eqref{eq:enc} on $[1,2]$ is $\Theta(u)$ as $u\to0$.
+\end{proposition}
+\begin{IEEEproof}
+The upper bound follows from~\eqref{eq:bound}. Take $q=\rn_u(b/a)$ and set $x_\pm=a+bq(1\pm u/4)$, both in $[1,2]$. Then $|ax_\pm-1|\le ub^2(1+(1+u)/4)<u/2$, so both first words equal 1. The second inputs are $q(1\pm u/4)$, which round to $q$ by separation. At $y=1$ at least one error is $\ge ubq/4$. The Lean proof permits either input to move by $u/512$, retaining an error above $u/640$.
+\end{IEEEproof}
+
+\subsection{From products to matrix entries}
+Let $C_e$ denote the exact product of encoded operands with both channels summed. Under the hypotheses of~\eqref{eq:work},
+\begin{equation}
+ |C_e-AB|\le c_{\rm work}|A|\,|B| \label{eq:mat}
+\end{equation}
+entrywise. The lower bound embeds at reduction length one. Matrix-dependent weights, joint encoders across entries and nonlinear decoding are outside Theorem~\ref{thm:lower}. For distinct inputs with identical codes, the dot product of $(1,-1)$ and $(x_-,x_+)^T$ has nonzero exact value yet vanishes under odd symmetric encoding. Finite reduction introduces an additional term $\widehat C-C_e$ that we measure separately.

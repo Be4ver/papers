@@ -1,0 +1,42 @@
+source,quantity,value,printed
+performance.csv,half/half_nd,4.8618597984314,4.86
+performance.csv,half/half_pk,4.67583990097046,4.68
+performance.csv,half_gap/half_nd,4.29163980484009,4.29
+performance.csv,half_gap/half_pk,3.89736008644104,3.90
+performance.csv,device/rot_mix,10.631199836731001,10.63
+performance.csv,device/rot_wave,10.3699598312378,10.37
+performance.csv,gap/rot,8.6345796585083,8.63
+performance.csv,host/rot,40.203182999999996,40.20
+performance.csv,phase/rot_s1,9.62646007537842,9.63
+performance.csv,phase/rot_s2,0.901300013065338,0.90
+performance.csv,phase/w64_s5,0.667079985141754,0.67
+speedup.csv,host baseline,46.723473,46.72
+speedup.csv,gap baseline,15.0675401687622,15.07
+cohort_summary.csv,pooled_ratio,1.61013296938294,1.610
+cohort_summary.csv,boot_ratio025,1.60488247203043,1.605
+cohort_summary.csv,boot_ratio975,1.61592545886341,1.616
+continuous_summary.csv,fp,16.8130798339844,16.81
+continuous_summary.csv,rot,10.6382098197937,10.64
+continuous_summary.csv,rot ratio,1.58044258562203,1.580
+profile_summary.csv,final_rot_old aic_cube_pct,69.85818,69.9
+profile_summary.csv,final_rot aic_cube_pct,98.551155,98.6
+profile_summary.csv,final_rot aic_mte1_pct,76.90268999999999,76.9
+profile_summary.csv,final_rot aic_mte2_pct,83.83303,83.8
+profile_summary.csv,final_rot aic_L2_hit,93.63282745,93.6
+p4_timings.csv,rot,9.98141956329346,9.98
+p4_timings.csv,three,13.4596395492554,13.46
+p4_timings.csv,strict,15.0159997940063,15.02
+term_full_summary.csv,rot ms,10.1601800918579,10.16
+term_full_summary.csv,term_ring ms,15.026840209960898,15.03
+p6_timings.csv,D79,10.1990404129028,10.20
+p6_timings.csv,rot,10.118659973144501,10.12
+scalar_pairs.csv,D64s8,389664768.0,"389,664,768"
+scalar_pairs.csv,rot,3995442452.0,"3,995,442,452"
+weight_pairs.csv,W69,849395020.0,"849,395,020"
+model_test.csv,regret model,0.6470969419468785,0.65
+model_test.csv,regret 86,0.8429788967121876,0.84
+model_test.csv,maximum regret,367.184825728948,367
+target_summary.csv,1e-05,1.0668831124849,1.07
+target_summary.csv,1e-06,1.0668831124849,1.07
+square_summary.csv,sign flip rot_rf,0.0706607268152371,0.0707
+square_summary.csv,sign flip fp_rf,0.00512523445334279,0.00513

@@ -1,0 +1,348 @@
+{
+  "question": "在什么模型下可以严格主张双乘精度界，公开资料和 910B3 对照实验对拟投 ARITH 的结论有何限制？",
+  "date": "2026-12-17",
+  "sources": [
+    {
+      "id": "BO",
+      "title": "Boufounos and Oppenheim. Quantization Noise Shaping on Arbitrary Frame Expansions. Author version",
+      "locator": "https://boufounos.com/Publications/Boufounos_Oppenheim_JASP05.pdf#page=5",
+      "access": "excerpt"
+    },
+    {
+      "id": "M",
+      "title": "Markidis et al. NVIDIA Tensor Core Programmability, Performance & Precision",
+      "locator": "https://arxiv.org/pdf/1803.04014#page=6",
+      "access": "excerpt"
+    },
+    {
+      "id": "F",
+      "title": "Fasi et al. Matrix Multiplication in Multiword Arithmetic",
+      "locator": "https://nhigham.com/wp-content/uploads/2023/02/fhlm23.pdf#page=6",
+      "access": "excerpt"
+    },
+    {
+      "id": "O",
+      "title": "Ootomo and Yokota. Recovering single precision accuracy from Tensor Cores",
+      "locator": "https://arxiv.org/pdf/2203.03341",
+      "access": "excerpt"
+    },
+    {
+      "id": "X",
+      "title": "Xue et al. SGEMM-cube. Version 5",
+      "locator": "https://arxiv.org/html/2507.23387v5",
+      "access": "excerpt"
+    },
+    {
+      "id": "C",
+      "title": "CANN ops-nn. MatmulEmuSplitWeight interface and registration",
+      "locator": "https://raw.gitcode.com/cann/ops-nn/raw/906bebbb46b0be523857bab52e9163b030329537/matmul/matmul_emu_split_weight/docs/aclnnMatmulEmuSplitWeight.md",
+      "access": "excerpt"
+    },
+    {
+      "id": "P",
+      "title": "Ordentlich and Polyanskiy. Optimal Quantization for Matrix Multiplication",
+      "locator": "https://people.lids.mit.edu/yp/homepage/data/2025_matmul_isit.pdf",
+      "access": "excerpt"
+    },
+    {
+      "id": "G",
+      "title": "Gribonval, Mary and Riccietti. Optimal quantization of rank-one matrices in floating-point arithmetic",
+      "locator": "https://tmary.perso.lip6.fr/doc/rank1quant.pdf",
+      "access": "excerpt"
+    },
+    {
+      "id": "S",
+      "title": "Sao et al. A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products",
+      "locator": "https://arxiv.org/html/2609.05641v1",
+      "access": "excerpt"
+    },
+    {
+      "id": "L",
+      "title": "Liu. Precision Complexity of Algebraic Computation",
+      "locator": "https://arxiv.org/pdf/2612.21447#page=3",
+      "access": "excerpt"
+    },
+    {
+      "id": "D",
+      "title": "Desrentes et al. Double-Word Decomposition in a Combined FP16, BF16 and FP32 Dot Product Add Operator",
+      "locator": "https://www.arith2025.org/proceedings/215900a073.pdf",
+      "access": "excerpt"
+    },
+    {
+      "id": "HW",
+      "title": "基于 Ascend C 的 Matmul 算子性能优化最佳实践",
+      "locator": "https://www.hiascend.com/developer/techArticles/20240816-1",
+      "access": "excerpt"
+    },
+    {
+      "id": "CAT",
+      "title": "CATLASS developer guide",
+      "locator": "https://raw.gitcode.com/cann/catlass/raw/c8948c340c4f30fb5964ccdd6e3a0bc7615fe202/docs/dev_guide.md",
+      "access": "excerpt"
+    },
+    {
+      "id": "TL",
+      "title": "TileLang Ascend GEMM intrinsic example",
+      "locator": "https://github.com/tile-ai/tilelang-ascend/blob/ascendc_pto/examples/gemm/example_gemm_intrinsic.py",
+      "access": "excerpt"
+    },
+    {
+      "id": "AR",
+      "title": "ARITH 2027 Call for Papers",
+      "locator": "https://www.arith34.org/cfp.html",
+      "access": "excerpt"
+    },
+    {
+      "id": "AI",
+      "title": "IEEE Author Guidelines for Artificial Intelligence (AI)-Generated Text",
+      "locator": "https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/",
+      "access": "excerpt"
+    },
+    {
+      "id": "proof",
+      "title": "Proof and quantifiers",
+      "locator": "../paper/lower.tex",
+      "access": "full-text"
+    },
+    {
+      "id": "lean",
+      "title": "Lean certificate transcript",
+      "locator": "../results/theory/lean/verification.json",
+      "access": "full-text"
+    },
+    {
+      "id": "trial",
+      "title": "Primary table reconstruction",
+      "locator": "../results/paper_table.csv",
+      "access": "full-text"
+    },
+    {
+      "id": "continuous",
+      "title": "Long-run sensitivity experiment",
+      "locator": "../results/continuous_summary.csv",
+      "access": "full-text"
+    },
+    {
+      "id": "pairs",
+      "title": "Finite product checks",
+      "locator": "../results/scalar_pairs.csv",
+      "access": "full-text"
+    },
+    {
+      "id": "out",
+      "title": "Conditional decision table",
+      "locator": "../results/target_summary.csv",
+      "access": "full-text"
+    },
+    {
+      "id": "search",
+      "title": "Public search batches",
+      "locator": "search.json",
+      "access": "full-text"
+    },
+    {
+      "id": "outside",
+      "title": "Unindexed, paywalled or unpublished work",
+      "locator": "No comprehensive full-text index or independent expert review",
+      "access": "missing"
+    }
+  ],
+  "claims": [
+    {
+      "id": "feedback",
+      "text": "后来系数吸收先前量化误差有直接先例。",
+      "evidence": [
+        {
+          "source": "BO",
+          "location": "Eqs. (14)–(15), author version, p. 5",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "text": "单侧补偿和多字乘加已有先例。",
+      "evidence": [
+        {
+          "source": "M",
+          "location": "Eqs. (2)–(3)",
+          "assessment": "supports"
+        },
+        {
+          "source": "C",
+          "location": "Interface lines 26–43, definition lines 19–22. Digests in search.json",
+          "assessment": "supports"
+        },
+        {
+          "source": "F",
+          "location": "p. C6, fixed split and omission of one cross term",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "text": "已有残差放大与三路归约工作。",
+      "evidence": [
+        {
+          "source": "O",
+          "location": "Loss scaling and accumulation order",
+          "assessment": "supports"
+        },
+        {
+          "source": "X",
+          "location": "§§4–5, Eq. (16), range hazard at 32784",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "quant",
+      "text": "这些相邻问题有不同的编码对象、风险函数或算术。",
+      "evidence": [
+        {
+          "source": "P",
+          "location": "Gaussian matrix model and MSE",
+          "assessment": "supports"
+        },
+        {
+          "source": "G",
+          "location": "Rank-one matrix factors and scaling",
+          "assessment": "supports"
+        },
+        {
+          "source": "S",
+          "location": "Dither and expected squared error",
+          "assessment": "supports"
+        },
+        {
+          "source": "L",
+          "location": "Eq. (5) quantizes the product",
+          "assessment": "supports"
+        },
+        {
+          "source": "D",
+          "location": "Custom dot product decomposition",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "text": "分核与分层分块策略本身有先例。",
+      "evidence": [
+        {
+          "source": "HW",
+          "location": "核数与 tiling 部分",
+          "assessment": "supports"
+        },
+        {
+          "source": "CAT",
+          "location": "Developer guide lines 46–59",
+          "assessment": "supports"
+        },
+        {
+          "source": "TL",
+          "location": "GEMM intrinsic example, pipeline and tiles",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "text": "精确解码、固定实权重、确定性逐标量映射的最小最大绝对误差为 Θ(u^(3/2))。",
+      "evidence": [
+        {
+          "source": "proof",
+          "location": "Theorem 1 and proof",
+          "assessment": "supports"
+        },
+        {
+          "source": "lean",
+          "location": "Minimax, NearTop, Balanced, axiom reports",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "fixed",
+      "text": "固定 rot128 并不随精度保持该阶。",
+      "evidence": [
+        {
+          "source": "lean",
+          "location": "Fixed and Collision",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "text": "8192 正态原生 FP32 完整设备主试验 1.610 倍，连续长窗为 1.580 倍。",
+      "evidence": [
+        {
+          "source": "trial",
+          "location": "fp, rot rows",
+          "assessment": "supports"
+        },
+        {
+          "source": "continuous",
+          "location": "rep=0, fp and rot",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "text": "普遍达到 FP32 精度，且在所有调用方式下至少快 1.6 倍。该主张应当拒绝。",
+      "evidence": [
+        {
+          "source": "pairs",
+          "location": "rot mismatch count",
+          "assessment": "contradicts"
+        },
+        {
+          "source": "out",
+          "location": "abs_rf 1e-6",
+          "assessment": "contradicts"
+        },
+        {
+          "source": "continuous",
+          "location": "rep=0 rot",
+          "assessment": "contradicts"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "text": "ARITH 的日期、双盲、页数和使用 AI 说明。",
+      "evidence": [
+        {
+          "source": "AR",
+          "location": "Call for Papers and Important Dates",
+          "assessment": "supports"
+        },
+        {
+          "source": "AI",
+          "location": "Disclosure of generated content",
+          "assessment": "supports"
+        }
+      ]
+    },
+    {
+      "id": "priority",
+      "text": "全球首次提出这条下界或等价算法。证据不足，不采用该表述。",
+      "evidence": [
+        {
+          "source": "search",
+          "location": "Only selected public queries",
+          "assessment": "limits"
+        },
+        {
+          "source": "outside",
+          "location": "Not exhausted",
+          "assessment": "pending"
+        }
+      ]
+    }
+  ]
+}

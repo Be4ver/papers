@@ -1,0 +1,5 @@
+# Preserve source bytes and line endings, including shell scripts on Windows.
+* -text
+*.pdf binary
+*.png binary
+*.npz binary

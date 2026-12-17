@@ -1,0 +1,102 @@
+\documentclass[conference,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+% TeX Live uses the PSNFSS family names. Some MiKTeX installations
+% provide the metrically compatible URW families under their own names.
+\IfFileExists{t1ptm.fd}{}{\IfFileExists{t1utm.fd}{
+\renewcommand{\rmdefault}{utm}
+\renewcommand{\sfdefault}{uhv}
+\renewcommand{\ttdefault}{ucr}
+}{}}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rn}{\operatorname{RN}}
+\newcommand{\rf}{e_{\mathrm{F}}}
+\newcommand{\mx}{\mathcal E}
+\newcommand{\pa}{\mathsf{P}}
+\newcommand{\qa}{\mathsf{Q}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rname}{\textsc{Rot128}}
+\graphicspath{{./}{../figures/}}
+\begin{document}
+\title{The Accuracy Limit of Two Low-Precision Products for Matrix Multiplication}
+\author{\IEEEauthorblockN{Anonymous submission}}
+\maketitle
+\begin{abstract}
+How accurately can two low-precision products approximate the product of two higher-precision inputs? Each operand is encoded independently by a deterministic map to two floating-point numbers. We allow different maps, fixed signed weights and an exact weighted sum of the two products. For channel unit roundoff $u\le 2^{-11}$, the minimax absolute error on $[1,2]$ lies between $(17/16)u^{3/2}$ and $12u^{3/2}$. For binary16 codes, every scheme has a binary32 input pair for which one final binary32 rounding overflows or misses the correctly rounded product by at least 48 adjacent steps. We formalize both bounds in Lean. A symmetric rotation with rounding-error feedback attains the optimal order when the angle varies with precision. An explicit collision gives linear worst-case error for a fixed practical angle. Distinct operand maps can preserve all channel products exactly at the optimal order. With identical maps and unit weights, exactness at $(1,1)$ forces linear error.
+On an Ascend 910B3 we interleave the two binary16 products and retain one binary32 accumulator. For $8192$-square normal binary32 inputs this takes $10.28$\,ms including encoding, versus $16.55$\,ms for the fastest measured native binary32 baseline. Relative Frobenius errors are $5.34\times10^{-6}$ and $8.10\times10^{-7}$, respectively. Cancellation, range and reduction order limit the benefits.
+\end{abstract}
+\begin{IEEEkeywords}
+computer arithmetic, matrix multiplication, mixed precision, floating-point quantization, error bounds
+\end{IEEEkeywords}
+
+\section{Introduction}
+A matrix engine can multiply many more pairs of binary16 values per cycle than pairs of binary32 values. A single conversion of both inputs loses about half the significand bits. Splitting each input into a high and a low part allows three retained products to recover much more of the original precision~\cite{mark,fasi,ootomo,xue}. On a machine with a fourfold peak throughput ratio, the arithmetic speedup ceiling of this approach is already $4/3$ before conversion and storage costs. Two products would raise that ceiling to two. The central question is how much accuracy this budget can buy.
+
+We study a restricted but practical class of algorithms. The same scalar maps are applied entrywise throughout each operand. A pair of input scalars is approximated by two products with fixed weights. Their sum can be evaluated with two conventional matrix multiplications or, when the weights are absorbed into the inputs, by one multiplication with twice the reduction length. We separate code selection from the finite-precision reduction. This separation makes it possible to prove a lower bound without assuming a particular accumulator.
+
+Our upper and lower bounds match in order. A determinant identity forces at least one operand's normalized codes to lie close to a line. The first change of a separated coordinate bounds how close. Counting the second coordinate within each group of equal first coordinates limits the number of distinct projections. On the constructive side, the two successive roundings have different effects, leading to a precision-dependent rotation. We show that the scale of the smaller product is necessary and that different maps permit exactness on channel inputs at the optimal order. The analysis exposes why holding a good binary16 angle fixed across precisions gives the wrong asymptotic claim.
+
+We test these claims on three distinct levels. We search the binary32 input grid for extremal scalar pairs, read actual encoded words from a matrix accelerator, and measure full products against binary64 references. Equal-product controls include two one-sided corrections and a weighted two-sided correction. These controls distinguish a gain in encoding accuracy from a gain in execution speed.
+
+\section{Related work}
+Markidis et al.~\cite{mark} give a two-product correction on one operand and expand the full two-word product. Fasi et al.~\cite[p.~C6]{fasi} explain why deleting a cross term from the usual two-word expansion leaves first-order error. The CANN library uses two bfloat16 products to correct weights for bfloat16 activations~\cite{cann}. Changing both codes evades this argument. Ootomo and Yokota~\cite{ootomo} show how residual scaling and accumulation affect accuracy on Tensor Cores. For Ascend processors, Xue et al.~\cite{xue} analyze a three-term scheme with explicit exponent restrictions. We implement controls inspired by these formulas, including a range scan for the scaled three-term algorithm. We make no claim to reproduce the authors' kernels.
+
+The feedback in our scalar construction has a direct precedent. The projection update of Boufounos and Oppenheim~\cite{frame} subtracts from a later coefficient the error of a quantized coefficient times a projection ratio. For two collinear synthesis vectors $a,b$ and initial coefficients $ax,bx$, the ratio is $a/b$. This yields exactly the second pre-rounding value used below. Only the update is needed. The residual direction after projection vanishes in one dimension. Here the reconstruction target is a product of two independently encoded scalars, and the error perpendicular to the synthesis direction enters quadratically.
+
+Ordentlich and Polyanskiy~\cite{op} bound mean-square error for independent encoders of Gaussian matrices under a bit budget. Gribonval et al.~\cite{rank} optimize the scaling of factors of a given rank-one matrix. Sao et al.~\cite{sao} study mean-square errors under dithered scalar quantization. Liu~\cite{liu} perturbs products or quantizes them after multiplication. The lower bound here concerns deterministic choice of operand codes on a floating-point grid. Products are exact in that bound, inputs can be adversarial, and the weights and scalar maps are fixed over the entire domain. This difference in quantifiers matters even for rank-one targets.
+
+\section{Encoding and its error}
+Let the channel precision be $t\ge4$ binary digits including the leading bit, and let $u=2^{-t}$. We use round-to-nearest with ties to even and initially allow unbounded exponents. The following inequalities for relative rounding require absence of overflow and harmful underflow in finite formats. A zero input is encoded by two zeros.
+
+\subsection{One angle and two roundings}
+For $\lambda>1$, let $b=\lambda^{-1/2}$ and $a=\sqrt{1-b^2}$. Define
+\begin{align}
+ p_x&=\rn_u(ax)=ax+\Delta_x,\nonumber\\
+ q_x^*&=(x-ap_x)/b=bx-(a/b)\Delta_x,\nonumber\\
+ q_x&=\rn_u(q_x^*)=q_x^*+\eta_x. \label{eq:enc}
+\end{align}
+With $K(x,y)=p_xp_y+q_xq_y$, orthogonality of $(a,b)$ and $(b,-a)$ gives
+\begin{equation}
+ K(x,y)-xy=\lambda\Delta_x\Delta_y+
+ q_x^*\eta_y+q_y^*\eta_x+\eta_x\eta_y. \label{eq:id}
+\end{equation}
+Indeed, $(p_x,q_x^*)=x(a,b)+(\Delta_x/b)(b,-a)$. The second occurrence of $a$ in~\eqref{eq:enc} is necessary for this identity. Cancellation of the terms linear in $\Delta$ leaves two terms linear in $\eta$.
+
+Since $|\Delta_x|\le ua|x|$, we have $|q_x^*|\le b(1+(\lambda-1)u)|x|$. For nonzero $xy$,
+\begin{align}
+ \frac{|K(x,y)-xy|}{|xy|}&\le c(\lambda,u),\nonumber\\
+ c(\lambda,u)&=(\lambda-1)u^2+
+ \frac{2u+u^2}{\lambda}(1+(\lambda-1)u)^2. \label{eq:bound}
+\end{align}
+The leading balance $\lambda u^2+2u/\lambda$ selects $\sqrt{2/u}$. At that value, $c/u^{3/2}$ is bounded above by
+$\sqrt 2+(2+u)(1+\sqrt{2u})^2/\sqrt2<5$
+for $u\le1/16$. The derivative of the full bound is
+$u^2(1+u)^2-(2u+u^2)(1-u)^2/\lambda^2$,
+so the exact minimizer of this bound is
+\begin{equation}
+ \lambda_c=\frac{1-u}{1+u}\sqrt{\frac{2+u}{u}}.
+\end{equation}
+For binary16 the two values are $64$ and $63.9453$. We call $a=127/128$, $b=\sqrt{255}/128$ the \rname{} choice. Its $\lambda=16384/255$ is close to both. A minimum of an upper bound need not minimize the actual error.
+
+\subsection{Working precision}
+Let $h$ be the working unit roundoff. Round $a$ and $1/b$ to that precision. To compute $p_x$ evaluate the first multiplication in working precision and round to the channel. Promote this result exactly and round each multiplication and subtraction in the evaluation of $(x-ap_x)(1/b)$ to working precision. Finally round to the channel. Put
+\begin{align*}
+ D&=(1+u)(1+h)^2-1, &L&=b(1+(\lambda-1)D),\\
+ J&=(1+u)(1+h)^3, &T&=(1+h)^2-1.
+\end{align*}
+With $\Delta_x=p_x-ax$ and $q_x^*=(x-ap_x)/b$ still defined in real arithmetic, $|\Delta_x|\le aD|x|$ and $|q_x^*|\le L|x|$. The product using the rounded coefficient differs from $ap_x$ by at most $a|p_x|T$. The subtraction, reciprocal constant, final multiplication and final conversion contribute the factor $J$. Therefore
+\begin{align}
+ |q_x-q_x^*|&\le H|x|,\quad H=(J-1)L+JTa^2(1+D)/b,\nonumber\\
+ c_{\rm work}&=(\lambda-1)D^2+2LH+H^2 \label{eq:work}
+\end{align}
+bounds the relative product error by~\eqref{eq:id}. For $u\le2^{-11}$, $h\le u^2$ and $d=b^2=\sqrt{u/2}$ the bound still gives $c_{\rm work}\le3u^{3/2}$. In fact $D\le(1+d/15)u$, $bL\le(1+2.01d)d$ and $bH\le(1+6.2d)ud$ give $c_{\rm work}/(ud)\le4.239$. We verified these inequalities and~\eqref{eq:work} in Lean under the individual relative rounding hypotheses. More generally, if $h=O(u^2)$ and $\lambda=\Theta(u^{-1/2})$, then $D=O(u)$, $L=O(u^{1/4})$ and $H=O(u^{5/4}+h/u^{1/4})$. Thus $c_{\rm work}=O(u^{3/2}+h)$.
+
+For \rname{}, the coefficient $127/128$ is exact. Its product with any finite binary16 value fits exactly in binary32. We may take $T=0$ and $D=(1+u)(1+h)-1$. The bound with $h=2^{-24}$ is $3.125\times10^{-5}$ after rounding upward. This is a bound on encoding and exact decoding. The same assumptions do not characterize a hardware dot-product reduction.
+
+\input{lower}
+\input{evaluation}
+\input{references}
+\end{document}

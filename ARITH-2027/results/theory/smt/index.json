@@ -1,0 +1,279 @@
+{
+ "solver": "z3",
+ "version": "4.14.1",
+ "logic": "QF_NRA",
+ "status": [
+  {
+   "lemma": "rotation",
+   "result": "unsat",
+   "sha256": "6e12401c90c47ec88a230c6be08cb4fb851ead2cfd4549fb58017311b2ab259a",
+   "assumptions": 4,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "asymmetric",
+   "result": "unsat",
+   "sha256": "4bd2c6e38b6098eb4c1c5905e225340a09b74c40ac87ea0894c0454f69cbcf56",
+   "assumptions": 2,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "weighted",
+   "result": "unsat",
+   "sha256": "f4e09077baf736646df5ab60a353ce0a0ba2f67a7ac39aaf6ecdec0259f94ae8",
+   "assumptions": 0,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "determinant",
+   "result": "unsat",
+   "sha256": "1ac3dd47a325069f7a46d56f13887b375e036c6b6ab0c0acda89254e20a08db9",
+   "assumptions": 0,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "anchored_product_error",
+   "result": "unsat",
+   "sha256": "f3182e0e5d51397d9bf7939dd1cdea4a6c6071c221ec3c39c13bd4e66a2f338f",
+   "assumptions": 3,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "grid_crossing",
+   "result": "unsat",
+   "sha256": "f0453e70f90eda5e9172cb1738a3fa7690e52a5007f048a6e8ad8c961ac51822",
+   "assumptions": 4,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "gap_image",
+   "result": "unsat",
+   "sha256": "f7b41285a969e582bf33d2157d4cb3486f15d039576634bd14465d35cea7d2c8",
+   "assumptions": 5,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "gap_normalization",
+   "result": "unsat",
+   "sha256": "550506de80a1179808beef58d68a77a2721404aca860e440759c4c7395bb5b48",
+   "assumptions": 4,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "gap_constant",
+   "result": "unsat",
+   "sha256": "ad9ea23ec9880426dbb84fbc2517d2bc62ab965911621b8b53dc2c3097ef2969",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "bounds_at_maximum",
+   "result": "unsat",
+   "sha256": "26ddb7bce00f781ecd984c7b31222687e44c1fa82e7b9d2463ed14e2e9579a0d",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "width_identity",
+   "result": "unsat",
+   "sha256": "565415ff952b80739bf6efd022e1b859863fcd42f89f94fa0dbef32bf908db0a",
+   "assumptions": 5,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "width_and_center",
+   "result": "unsat",
+   "sha256": "b33112fa8d18f5963cf34efdf30129fbe70f3b97a0025d37062c6a16339873c8",
+   "assumptions": 10,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "count_radius",
+   "result": "unsat",
+   "sha256": "f3e4b63f5c2e30db17df320408a14b60c31c42e34668ad2a1d5f4048999991c5",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "relative_width",
+   "result": "unsat",
+   "sha256": "2fbb5a4981be94e15d81bedfefcb2f090ab8f2e37de426af5bd298b18386b866",
+   "assumptions": 4,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "total_length",
+   "result": "unsat",
+   "sha256": "a8607f42d9405aa4f685f5a5cce789938a3bda2c51905607b0b4f0f50db39c9d",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "finite_wide_channel",
+   "result": "unsat",
+   "sha256": "348301a89208ef071f11e734a0da9f78e78af81f0b4ebd34b74416719f188789",
+   "assumptions": 8,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "finite_close_channels",
+   "result": "unsat",
+   "sha256": "89d41c67d6c197f23ba35829b3142959a067c2de94352b5f1c6da8701b14e526",
+   "assumptions": 10,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "finite_center",
+   "result": "unsat",
+   "sha256": "09c80789a9bfcf765f353c6e0122c4a450048716dd1c1567a7a433354afa537e",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "finite_counts",
+   "result": "unsat",
+   "sha256": "4ff7d6aabb5778e934a0591482c75d503565a13ad71c4a9aecc150a84d43e368",
+   "assumptions": 8,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "rounding_buffer",
+   "result": "unsat",
+   "sha256": "7dc4ce4a4f164dc1d6ba7142b0156d238fe009ab8242a58e15acbc593c544550",
+   "assumptions": 10,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "leading_bound",
+   "result": "unsat",
+   "sha256": "607df040c87904d761840a00c607ba78576bb4c08780ec235820d33ccbb8f92c",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "optimal_lambda",
+   "result": "unsat",
+   "sha256": "293891017cf092dcab3a9d0be4fa9c5557ec54e81880aa804346da309d891442",
+   "assumptions": 5,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "fixed_angle_first",
+   "result": "unsat",
+   "sha256": "3f920e1e095a348aed8021482e7545be33b4ca3b7c040fe724f2e73389e437a1",
+   "assumptions": 10,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "sterbenz",
+   "result": "unsat",
+   "sha256": "442c8dfc919898e6df0f2bc2157a962a8ce2d3395817ef8187fee0b573651c08",
+   "assumptions": 4,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "work_half_cell",
+   "result": "unsat",
+   "sha256": "902f5a63035d5e849c02425121f527233f9fa1f60cc1c4f3668c13b1e6ee88d6",
+   "assumptions": 2,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "determinant_full_error",
+   "result": "unsat",
+   "sha256": "fe098caef28ec626ce10abd7f5e8a2b5b08249308f7ae18ec6ac23ec262ee7c7",
+   "assumptions": 0,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "multiply_envelope",
+   "result": "unsat",
+   "sha256": "7b1782d449d39eef2e0ed06bca7a13896d42878f6df5f070738d7e0df447b508",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "determinant_sum",
+   "result": "unsat",
+   "sha256": "96dd759fc8b38cdad476e43c62b3d17327d70e73d9ae0eff5dfb94d31baa2cec",
+   "assumptions": 9,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "dominant_scale",
+   "result": "unsat",
+   "sha256": "7c5f657a5c286f368b0d7344404b3566ba3373398eb2ecb560341a3dc194c458",
+   "assumptions": 9,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "control_lowword",
+   "result": "unsat",
+   "sha256": "8eb8a7cfc5fb0195fa166453af61658d3070874a41890b207d8e0dfe73dfe81f",
+   "assumptions": 10,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "round_pair",
+   "result": "unsat",
+   "sha256": "146ba1fd9963086d4a62724344434b07b4b5d0aad23db7fa8473181fe524e113",
+   "assumptions": 0,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "round_pair_sum",
+   "result": "unsat",
+   "sha256": "0fda3bb0c141917cd130134b40c7342276a973a8dde9f8c4b6c7cc9e9297fe25",
+   "assumptions": 6,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "rounded_parity_end",
+   "result": "unsat",
+   "sha256": "e89c662fcc2b38c9fbec1c59ea8ab1c7e3673a12960bd17f6c18f86010e8f9e4",
+   "assumptions": 3,
+   "premises": "sat",
+   "standalone": "unsat"
+  },
+  {
+   "lemma": "dither_free_moment",
+   "result": "unsat",
+   "sha256": "0528ea7d72dd2979444881edb0ea2721c62da68d552126a0bdac285686f2b2a9",
+   "assumptions": 0,
+   "premises": "sat",
+   "standalone": "unsat"
+  }
+ ]
+}

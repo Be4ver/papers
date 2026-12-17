@@ -1,0 +1,12 @@
+(set-logic QF_NRA)
+(declare-fun s () Real)
+(declare-fun y () Real)
+(declare-fun r () Real)
+(declare-fun x () Real)
+(declare-fun b () Real)
+(declare-fun a () Real)
+(assert (let ((a!1 (* (+ a b) (+ (* (* a x) y) (* (* b r) s)))))
+(let ((a!2 (- a!1 (* (+ (* a x) (* b r)) (+ (* a y) (* b s))))))
+  (not (= a!2 (* a b (- x r) (- y s)))))))
+
+(check-sat)

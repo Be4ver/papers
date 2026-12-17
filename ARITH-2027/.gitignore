@@ -1,0 +1,16 @@
+/tmp/
+/build/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.log
+.venv/
+.lake/
+/formal/lake-manifest.json
+/paper/*.aux
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+/paper/paper.pdf

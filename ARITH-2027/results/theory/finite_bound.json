@@ -1,0 +1,18 @@
+{
+ "u": "1/2048",
+ "E": "1/262144",
+ "input_cardinality": 8384513,
+ "interval_high": "4095/2048",
+ "interval_length": "511/2048",
+ "grid_steps_examined": 1024,
+ "relative_gap_measured": "1/4097",
+ "g": "4328219480065/18018796555993088",
+ "d_max_large": "687363850560/42416550904637",
+ "d2_max_small": "327680625/1683306053632",
+ "count1": "69889/257",
+ "count2": "132219/1147",
+ "count1_exact": 271,
+ "count2_left_exact": 114,
+ "cover": "32045/131072",
+ "min_neighbour_steps": 16
+}

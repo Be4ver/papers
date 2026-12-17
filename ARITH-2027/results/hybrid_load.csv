@@ -1,0 +1,4 @@
+count_pids,active,freq_obs,freq_min,freq_med,freq_max,watts_med,watts_max,temp_max
+52,50,35,1400,1800,1800,337,365.6,72
+52,50,37,1450,1800,1800,336.6,365.3,73
+52,50,34,1500,1750,1800,362.65,365.2,73

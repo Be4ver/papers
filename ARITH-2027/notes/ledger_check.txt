@@ -1,0 +1,8 @@
+REVIEW accuracy: pairs (contradicts, full-text)
+REVIEW accuracy: out (contradicts, full-text)
+REVIEW accuracy: continuous (contradicts, full-text)
+REVIEW accuracy: no recorded support from a full text or excerpt
+REVIEW priority: search (limits, full-text)
+REVIEW priority: outside (pending, missing)
+REVIEW priority: no recorded support from a full text or excerpt
+24 sources, 11 claims, 7 review items

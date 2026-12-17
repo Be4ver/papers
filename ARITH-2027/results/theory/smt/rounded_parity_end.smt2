@@ -1,0 +1,12 @@
+(set-logic QF_NRA)
+(declare-fun u () Real)
+(declare-fun h () Real)
+(declare-fun s () Real)
+(assert (= (/ 1.0 2048.0) u))
+(assert (= (/ 1.0 16777216.0) h))
+(assert (= s (+ 1.0 u)))
+(assert (let ((a!1 (+ (* (+ 1.0 (* 2.0 s)) (+ u h)) (* s s h)))
+      (a!2 (- (- u (/ (* (/ 41.0 1000.0) u) 2.0)) h)))
+  (not (and (> (/ 1.0 625.0) a!1) (> a!2 (* (/ 97.0 100.0) u))))))
+
+(check-sat)

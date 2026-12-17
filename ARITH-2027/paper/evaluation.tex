@@ -1,0 +1,123 @@
+\section{Experiments}
+\subsection{Scalar extrema on a finite grid}
+We enumerated all $2^{23}+1$ binary32 values on $[1,2]$, including both endpoints. The encoder used explicitly rounded binary32 operations and binary16 conversions. We sought the extrema of $K(x,y)/(xy)-1$ with exact real decoding over more than $7\times10^{13}$ input pairs per coefficient.
+
+Write $v(x)=(p_x/x,q_x/x)$. For our positive codes and positive weights, each run of identical codewords contributes only its first input to maximization and its last to minimization. The maximum inner product is attained on the diagonal by Cauchy--Schwarz. For the minimum, fixing one vector gives a linear objective with positive coefficients on the other. Both arguments can therefore be restricted to vertices of the lower convex hull. For \rname{}, there are 67,052 runs and nine lower hull vertices.
+
+We scale inputs and stored codes by $2^{23}$ to form integers. Orientation predicates and comparisons of candidate fractions use integer arithmetic. Sorting the ratios by binary64 division preserves their order since the positive denominators are at most $2^{24}$, unequal ratios differ by at least $2^{-48}$, and the ratios lie below 3. We compared this procedure with brute-force rational evaluation on a 101-point grid for 16 encoders. As a separate implementation check, binary16 code arrays read from the device agree by SHA-256 with the corresponding CPU arrays for all $2^{23}$ inputs on $[1,2)$ in both operand positions for 18 configurations.
+
+The maximum for \rname{} is $2.97050\times10^{-5}$ at $x=y=1.0103213787078857$. The minimum is $-2.88724\times10^{-5}$ at an off-diagonal pair. The positive extremum was reproduced on the accelerator by padding one product with zeros. For a second device test, the distinct binary32 inputs $4227383/2^{22}$ and $4227399/2^{22}$ both gave the codes $(1,1031/8192)$. Their difference, evaluated by a length-two dot product padded with zeros, returned zero instead of $-2^{-18}$. These are concrete failures of small relative error even with short reductions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{extrema.pdf}
+\caption{Worst relative error on the binary32 input grid, in parts per million. Rotation, dual and weighted codes use exact decoding. The dashed curve is~\eqref{eq:bound} in ideal working arithmetic.}
+\label{fig:grid}
+\end{figure}
+
+Among the 177 integer values $16\le\lambda\le192$, the smallest worst-case relative encoding error was $2.76530\times10^{-5}$ at $\lambda=90$. For the 497 asymmetric coefficients of Proposition~\ref{prop:exact}, we used separate upper and lower hulls on the two sides, since the diagonal shortcut no longer applies. The best worst-case error was $2.83741\times10^{-5}$ at $\lambda=1024/13$ (Fig.~\ref{fig:grid}). Neither search establishes a continuous optimum.
+
+\subsection{Equal-product and three-product controls}
+For each operand $X$, let $H_X=\rn_u(X)$ and $L_X=\rn_u(X-H_X)$. The single-product baseline uses $H_AH_B$. One-sided variants add $L_AH_B$ or $H_AL_B$. The three-term variant uses both. For integer $q$ we also test $T_X=\rn_u(H_X+q(X-H_X))$. With $M=H_AH_B$ and $U=T_AT_B$, let
+\[
+ W_q=((q-1)M+U)/q.
+\]
+Before rounding $T_X$, the error is exactly $(q-1)(H_A-A)(H_B-B)$. The minimum grid worst case for $q=16,\ldots,192$ is $2.97048\times10^{-5}$ at $q=69$. Our baseline stores two binary32 partial outputs and combines them in a vector pass.
+
+In the scaled three-term control, we round the residual multiplied by $2^{12}$ and restore the scale of the cross terms before adding the main term. The residual can overflow even when the high word is finite. The input $32784$ in~\cite{xue} is a useful example. Our guarded control scans each operand and multiplies it by a power of two that moves its maximum magnitude into $[8192,16384)$ when the required shift is in $[-126,126]$. Zero inputs use shift zero. A final binary32 pass restores the product scale. The scan and restoration are timed. A single global scale does not protect arbitrarily small entries.
+
+\subsection{Implementation and protocol}
+We used an Ascend 910B3 (20 matrix and 40 vector cores, CANN 8.2.RC1). Our binary32 kernels disable HF32. The vendor \texttt{aclnnMatmul} used math type zero. All gave byte-identical $8192$ outputs. At 1.8\,GHz nominal peaks are 73.728 and 294.912\,TFLOP/s for binary32 and binary16. The system controlled the clocks.
+
+The vector cores read binary32 arrays in row-major order, form both codes, and write tiles in a blocked layout suitable for the matrix engine. For each 64-element reduction panel of the primary rotation, the two corresponding halves are ordered $Q,P$ on both operands. The resulting reduction dimension is $2K$. Each matrix core consumes $256\times128$ output tiles with inner steps of 64 binary16 elements. Four L1 slots feed double-buffered input memories. The first multiply initializes the binary32 accumulator. Its 128\,KiB footprint fills the entire local output memory, so the next tile must wait for output release. Each result is written once. In the panelwise three-term implementation the two cross terms precede the main term in each panel.
+
+We searched 12 schedules per principal algorithm and training size at two pacing levels. We then froze the schedules. Each of three processes used a fresh seed, ten warm-ups per configuration and 41 timed calls in 14 randomized rounds of three calls (two in the last round). We report pooled device event medians without deliberate pauses. Speedup divides the fastest valid binary32 median by mixed time in the same trial. Separate trials insert 16\,ms between blocks outside the event interval or time the host with pinned transfers and synchronization.
+
+We define $\rf=\|\widehat C-C_*\|_F/\|C_*\|_F$, with $C_*$ computed in binary64 from the original inputs. Table~\ref{tab:main} uses all $201{,}326{,}592$ outputs per method across the three $8192$ seeds. We report median $\rf$ and pooled failure rates. We also use a reference with rounded binary16 inputs. We count nonfinite outputs as failures. Componentwise relative quantiles exclude $|(C_*)_{ij}|\le\max(10^{-30},10^{-12}\max|C_*|)$, and mixed absolute-relative tests include all entries.
+
+\section{Results}
+\begin{table}[t]
+\caption{Device latency and error for $8192^3$ with standard normal binary32 inputs. The middle interval gives the 10th and 90th percentiles. Failure means absolute error above $10^{-6}+10^{-4}|(C_*)_{ij}|$.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & ms & P10--P90 (ms) & $\rf$ & Fail (\%)\\
+\midrule
+Binary32 & 16.55 & 16.01--17.03 & $8.10{\times}10^{-7}$ & 0.27\\
+Single & 5.35 & 4.83--6.06 & $2.94{\times}10^{-4}$ & 79.10\\
+Correct $A$ & 9.70 & 9.21--10.20 & $2.08{\times}10^{-4}$ & 71.43\\
+Correct $B$ & 9.30 & 8.83--9.81 & $2.08{\times}10^{-4}$ & 71.43\\
+$W_{64}$ & 10.96 & 10.22--11.35 & $5.34{\times}10^{-6}$ & 3.38\\
+\rname{} & 10.28 & 9.49--11.00 & $5.34{\times}10^{-6}$ & 3.37\\
+$\lambda=86$ & 10.30 & 9.44--11.03 & $5.04{\times}10^{-6}$ & 3.18\\
+Three terms & 13.83 & 13.41--14.29 & $7.04{\times}10^{-7}$ & 0.24\\
+Scaled three & 16.32 & 15.40--17.53 & $4.13{\times}10^{-7}$ & 0.14\\
+Guarded scaled & 16.64 & 15.45--17.58 & $4.13{\times}10^{-7}$ & 0.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Speed and accuracy}
+Table~\ref{tab:main} places \rname{} between one-sided and three-term correction. The faster one-sided products have about 39 times its error. The three-term product is more accurate and takes 34.6\% longer. The weighted control has nearly the same error as \rname{}. Its separate merge takes 0.67\,ms. The time differences among rotation coefficients are small relative to the spreads in the table.
+
+To test how much merging costs, we implemented a second $W_{64}$ path with three pairs of tile buffers per matrix core. Two vector cores merge each pair while the matrix core produces the next tile. This takes 15\,MiB of scratch in place of a 256\,MiB temporary matrix. On three new seeds the median fell from 10.61 to 10.23\,ms at matched tiling, with identical output bits. In this experiment \rname{} took 10.05\,ms. Thus the time advantage over a well-scheduled weighted control is small. At size 1024 the merge pipeline increased latency from 58.6 to 70.0\,$\mu$s.
+
+For \rname{}, effective and executed rates ($2MNK$ and $4MNK$ operations) are 107 and 214\,TFLOP/s. The $1.61\times$ speedup ranges from $1.588$ to $1.613$ within individual processes. On 15 new processes with fresh seeds the ratio is $1.610$. Resampling whole processes 10,000 times and reselecting the baseline gives a 95\% percentile interval of $[1.605,1.616]$ for this workload. On three further seeds two 910B3s gave $1.601$ and $1.589$ with identical outputs. Invocation patterns matter. In three new processes, each running three shuffled rounds of 492 consecutive calls per method, the medians were 10.64 and 16.81\,ms, giving $1.580\times$. None of the nine prepacked binary16 windows had median latency below 4.5\,ms. Pre-encoded product and encoding medians of 9.63 and 0.90\,ms were measured separately and need not add to the full median. Fused and two-stream implementations take 10.63 and 10.37\,ms. With inter-block pauses the split path takes 8.63\,ms including encoding against 15.07\,ms for binary32. With transfers the comparison becomes 40.20 versus 46.72\,ms.
+
+A separate order experiment ran all $L_AH_B$ panels, then all $H_AL_B$, then the high product in the same accumulator. This took 15.02\,ms and attained $\rf=4.13\times10^{-7}$. The panelwise variant took 13.46\,ms and \rname{} 9.98\,ms in that experiment.
+
+We also accumulated the three scaled products independently over all $K$ as in~\cite[Eq.~(16)]{xue}. A two-slot tile pipeline computes $H_AH_B+(L_AH_B/4096+H_AL_B/4096)$ with scaled low words. On three fresh seeds it took 15.03\,ms with $\rf=4.13\times10^{-7}$, versus 10.16\,ms and $5.34\times10^{-6}$ for \rname{}.
+
+The native binary16-input kernel takes 4.86\,ms from row-major inputs and 4.68\,ms from prepacked tiles. With pauses, these times drop to 4.29 and 3.90\,ms. Its relative error against the rounded-input reference is $4.06\times10^{-7}$. For the vendor binary16-input \texttt{aclnnMm} path requesting binary32 output, all returned entries were exactly representable in binary16 and the error was $2.07\times10^{-4}$ against that same reference. We exclude it from comparisons requiring retention of binary32 output precision.
+
+Profiler replays of the previous $128\times128$ schedule and our larger tiles show a reduction in data moved from global memory to L1 from 32 to 24\,GiB per two-channel multiplication. Mean matrix-pipeline activity increases from 69.9\% to 98.6\%. L1-to-matrix and global-to-L1 activities are 76.9\% and 83.8\%, with an L2 read hit rate of 93.6\%. The activities overlap. They do not determine off-chip bandwidth saturation. Replays were at 1.8\,GHz, whereas periodic frequency samples also showed lower clocks under load.
+
+\subsection{Exact inputs and asymmetric codes}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{subset.pdf}
+\caption{Relative Frobenius error in parts per million. Each entry of a normal draw is independently rounded to binary16 with the indicated probability. Medians of three seeds at $128\times128\times4096$. Spacing is categorical.}
+\label{fig:subset}
+\end{figure}
+
+Let $D(\lambda)$ denote~\eqref{eq:dual} with $s=1$. We tested all $63{,}488^2$ ordered pairs of finite binary16 words on the device, with signed zeros counted twice and one active reduction index out of 128. Direct binary16 multiplication, $W_{64}$, $D(64)$, $D(256/3)$ and $D(1024/13)$ returned the exact numerical product in every case. Each of these five paths differed in the sign of zero 126,974 times. \rname{} produced 3,995,442,452 numerical mismatches. With $\lambda=64$ and $s=8$ the asymmetric code produced 389,664,768 mismatches.
+
+Even the algebraic form of the merge matters. Set $r=\rn_{32}(1/69)$ and round each operation to binary32. Although $M=U$ on these inputs, $((68M)+U)r$ failed on 849,395,020 pairs. The form $M+(U-M)r$ preserved every numerical product.
+
+At $K=4096$ with all entries representable in binary16, $D(64)$ still has $\rf=4.05\times10^{-7}$ due to reduction, versus $5.45\times10^{-6}$ for \rname{} (Fig.~\ref{fig:subset}). On all outputs of the first $8192$ normal seed, $D(1024/13)$ attained $5.03\times10^{-6}$. In matched trials on three new seeds its median was 10.20\,ms against 10.12\,ms for \rname{}. The difference is small compared to run variability. The exact subset does not imply range safety on binary32 inputs. For $x=65487.75$, $D(64)$ gives $H=65472$ and $T^*=66480$, which overflows.
+
+\subsection{What determines the best angle?}
+For scalar $x$ write $z_x=(x,ap_x+bq_x-x,bp_x-aq_x)^T$. For independent $x,y$ of the same law, the exact scalar error is $z_x^TDz_y$ where
+\[
+ D=\begin{pmatrix}0&1&0\\1&1&0\\0&0&1\end{pmatrix}.
+\]
+Let $S=\mathbb E[zz^T]$ and $m=\mathbb E[z]$. For $K$ independent pairs, the ratio of expected squared encoding error to expected squared exact dot product is
+\begin{equation}
+ \frac{\operatorname{tr}(DSDS)+(K-1)(m^TDm)^2}
+ {S_{11}^2+(K-1)m_1^4}. \label{eq:moment}
+\end{equation}
+Off-diagonal terms factor by independence. The square root models a norm ratio and can differ from its expectation.
+
+We estimated the moments with $2^{20}$ independent scalar draws per distribution and imposed zero means for symmetric laws. We fixed the predictions before evaluating 26 angles, eight distributions, four reduction lengths and three new seeds on the accelerator. The matrices have 128 output rows and columns. The coefficient bank comprises even integers from 60 through 108 plus \rname{}. Among the 32 distribution-length cases, the model picked the measured minimum of median $\rf$ ten times. Its median excess relative to the best candidate was 0.65\%, compared with 0.84\% for fixed $\lambda=86$. Its worst excess was 367\%.
+
+The largest discrepancy occurs for $1+10^{-3}\mathcal N(0,1)$ at $K=4096$. The model selected $\lambda=102$. Decoding the observed words in binary64 gives an encoding error of $5.16\times10^{-8}$. The error relative to that decoded product, normalized by $\|C_*\|_F$, is $1.22\times10^{-6}$. The measured total for \rname{} is only $2.63\times10^{-7}$. In a separate experiment using three further seeds and identical codes, changing the order from alternating 128-element panels to all $Q$ terms followed by all $P$ terms reduced the median error of \rname{} from $2.65\times10^{-7}$ to $1.69\times10^{-7}$. The same change at $\lambda=102$ left the error near $1.23\times10^{-6}$.
+
+A replay that adds each 16 binary16 products to the running sum with one binary32 rounding matched all 5,111,808 output values of the narrow-distribution trials. It fails as a universal model. Within one group, $2^{12}+2^{-39}-2^{12}$ from exactly representable binary16 factors returned zero, even though the exact group sum is representable in binary32. Replacing $2^{-39}$ by $2^{-38}$ yielded the exact sum. Thus one cannot infer an exact reduction law from a fit on ordinary data.
+
+\subsection{Range and cancellation}
+In $256$-square tests with three seeds, the median error of \rname{} is $5.32\times10^{-6}$ for normal data and $4.06\times10^{-7}$ for uniform data on $[0.1,1.1]$. For independent factors with prescribed singular values and condition numbers from 1 to $10^6$, it remains between $5.2$ and $5.4$ in units of $10^{-6}$. At a normal-input scale of $10^{-6}$ it rises to $1.95\times10^{-2}$. At a scale of $10^5$ unprotected binary16 paths produce nonfinite outputs. The guarded scaled three-term control gives about $1.1\times10^{-7}$ in both cases.
+
+Repeating the first half of $A$ and negating the corresponding rows of $B$ with small perturbations in half the columns gives $\rf=0.458$ for \rname{} and $0.020$ for binary32. To check the reference under severe cancellation, we split binary32 inputs into signed integer limbs, multiplied with exact bounded partial sums and recombined them in arbitrary-precision integers before rounding once to binary64. This restored exact zeros lost by a conventional binary64 reduction. It did not change the method selections at either of the two tolerances below.
+
+For a controlled $1280$-square test, take $A=[X\ X]$, $B=[Y^T\ \pm(Y+D)^T]^T$ with $X,Y$ uniform on $[-1,1)$ in steps of $2^{-19}$ and perturbations of one to 32 signed steps. Binary64 sums are exact here by integer scaling. Negating the second block alone changes median $\rf$ from $4.09\times10^{-6}$ to $0.0707$ for \rname{}, and from $2.78\times10^{-7}$ to $0.00513$ for binary32.
+
+Across eight real $128\times512$ panel pairs from a binary32 Cholesky factor, median errors in $XY^T$ are $3.14\times10^{-7}$ and $1.73\times10^{-7}$. For the corresponding $C-XY^T$ with a binary32 host subtraction, they increase to $7.98\times10^{-7}$ and $4.41\times10^{-7}$. These local results cannot establish factorization stability.
+
+\subsection{Performance at a prescribed tolerance}
+For $1024$ output rows and columns we compared 15 methods on the same data, crossing nine laws with $K=128,512,2048,8192$. We required finite output and the specified $\rf$ on all three fresh seeds. At $10^{-5}$, \rname{} passed 20 of the 36 cases and beat the fastest qualifying binary32 method in 11. At $10^{-6}$ the counts fell to eight and five. At either tolerance no method passed the eight cancellation cases. The largest observed speedup of \rname{} among passing cases was only $1.07\times$ at this output size.
+
+\section{Conclusion}
+A precision-dependent rotation attains the minimax order even against distinct operand maps. Two products can accelerate large resident GEMMs. Cancellation can require three scaled terms or higher precision. Predicting the best angle for a given reduction remains open.

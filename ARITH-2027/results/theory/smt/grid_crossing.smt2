@@ -1,0 +1,12 @@
+(set-logic QF_NRA)
+(declare-fun a () Real)
+(declare-fun B () Real)
+(declare-fun b () Real)
+(assert (> a 0.0))
+(assert (<= a B))
+(assert (<= B b))
+(assert (<= b (* 2.0 a)))
+(assert (let ((a!1 (- (+ (* 2.0 (- B a)) b) B)))
+  (not (<= (* a!1 b) (* 2.0 (- b a) B)))))
+
+(check-sat)

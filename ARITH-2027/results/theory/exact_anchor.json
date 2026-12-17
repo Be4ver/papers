@@ -1,0 +1,55 @@
+{
+ "total": 4030726144,
+ "n_exact": 8,
+ "vectors": [
+  [
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.0
+  ]
+ ],
+ "unit_after_round": 24600,
+ "minor_threshold": "C*sqrt(u)<=1/256",
+ "max_distance": "37/105",
+ "verified_identities": 4,
+ "rounded": {
+  "ordered_nonnegative_anchors": 3075,
+  "first_below_one": [
+   {
+    "p": "127/128",
+    "q": "511/4096",
+    "residual": "1/16777216",
+    "p_candidates": [
+     "1143/1024"
+    ],
+    "feasible": 0
+   },
+   {
+    "p": "511/512",
+    "q": "2047/32768",
+    "residual": "1/1073741824",
+    "p_candidates": [
+     "575/512"
+    ],
+    "feasible": 0
+   }
+  ],
+  "imposed_values": [
+   "1",
+   "9/8",
+   "81/64"
+  ],
+  "absolute_lower": "97/204800"
+ }
+}

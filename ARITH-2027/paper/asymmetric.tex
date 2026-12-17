@@ -1,0 +1,33 @@
+\subsection{Different encoders with an exact subdomain}
+Different operand maps permit exactness on a useful subset while attaining the optimal order. Set $\alpha=1-1/\lambda$ and take $s>0$. Use $H=\rn_u(x)$ on the left and $P=\rn_u(\alpha y)$ on the right. Define
+\begin{align}
+ T^*&=(\lambda/s)(x-\alpha H),& T&=\rn_u(T^*),\nonumber\\
+ V^*&=s(y-P),& V&=\rn_u(V^*). \label{eq:dual}
+\end{align}
+The decoder is $HP+TV$. With $\delta_x=H-x$ and $\delta_y=P-\alpha y$, we have
+\begin{align*}
+ sT^*&=x-(\lambda-1)\delta_x,\\
+ V^*/s&=y/\lambda-\delta_y,\\
+ HP+T^*V^*-xy&=\lambda\delta_x\delta_y.
+\end{align*}
+Since $|\delta_x|\le u|x|$ and $|\delta_y|\le u\alpha|y|$, we obtain the same bound~\eqref{eq:bound} from
+$|T^*V^*|\le |xy|(1+(\lambda-1)u)^2/\lambda$.
+Choosing the nearest power of two to $\sqrt{2/u}$ on a logarithmic scale changes the leading balance by a bounded factor. Thus this construction also attains the minimax order.
+
+\begin{proposition}\label{prop:exact}
+For $s=1$, $\lambda\ge4$, and finite channel inputs $x,y$,~\eqref{eq:dual} gives $HP+TV=xy$ with exact intermediate operations and gradual underflow. For binary16 inputs with binary32 working arithmetic, the result holds for $\lambda=8192/j$, $j=16,\ldots,512$.
+\end{proposition}
+\begin{IEEEproof}
+Here $H=x$, so $T^*=x=T$. Since $y$ itself is a candidate code, $|P-\alpha y|\le |y|/\lambda$. For $y\ne0$ this gives $1/2\le1-2/\lambda\le P/y\le1$. By Sterbenz's lemma, $y-P$ is representable in the channel, including in the subnormal range. Indeed, both operands are multiples of the local spacing at the smaller magnitude, and the difference is no larger than that magnitude. Thus $V=y-P$ and $HP+TV=xP+x(y-P)=xy$. The zero case is immediate. 
+
+In the finite case $\alpha=1-j/8192$ has at most 13 significant bits. Its product with any binary16 input thus fits in binary32, even at the smallest binary16 subnormal. The subtraction $x-\alpha x$ is exact. With $h=2^{-24}$, the rounded reciprocal of $1-\alpha$ and the subsequent multiplication give a value within $(2h+h^2)|x|$ of $x$. This is strictly within the nearest-rounding cell of every nonzero binary16 value, since each half-width is at least $u|x|/2$. All nonzero intermediate values here are normal in binary32. Thus $T=x$, and the argument for $P,V$ is unchanged.
+\end{IEEEproof}
+
+The exactness claim concerns individual products. A long sum can round differently when its terms are split. For general inputs the balance $s$ can affect the incidence of range exceptions. In particular $s=8$ can send $T$ below the smallest subnormal even for a representable $x$. Conversely $s=1$ puts $V$ near $y/\lambda$ and can reduce its relative accuracy for small nonrepresentable $y$.
+
+\begin{proposition}\label{prop:separation}
+For $1\in X$ with fill distance at most $\rho$ on $[1,2]$, impose the single exactness constraint $K(1,1)=1$ in exact decoding. With a common encoder and unit weights the minimax error becomes $\Theta(u)$. With distinct operand maps and unit weights it remains $\Theta(u^{3/2})$ even if exactness is required on every pair of channel inputs in $X$.
+\end{proposition}
+\begin{IEEEproof}
+Write the common code at 1 as $(m,n)/2^j$ with integers $m,n$ and minimal nonnegative $j$. Exactness forces $m^2+n^2=4^j$. If $j>0$, at least one of $m,n$ is odd, impossible modulo four. Thus the code is a signed coordinate vector. Now $K(x,1)$ is a channel number, so an input within $\rho$ of $1+u$ incurs absolute error at least $u-\rho$. The common map $(\rn_u(x),0)$ gives an $O(u)$ upper bound. With different maps use Proposition~\ref{prop:exact} and $\lambda=\sqrt{2/u}$, then apply Theorem~\ref{thm:lower}.
+\end{IEEEproof}

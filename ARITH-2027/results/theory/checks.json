@@ -1,0 +1,8 @@
+{
+  "sym_cover": "243/256",
+  "gen_cover": "375/512",
+  "axis_cover": "5/64",
+  "relative_upper_coeff": "209057/49152",
+  "polynomial_identities": 4,
+  "sympy": "1.14.0"
+}
